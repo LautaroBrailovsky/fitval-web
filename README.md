@@ -89,3 +89,9 @@ Tests: `npx vitest run`.
 ### Socio pide /staff → vuelve a /
 
 ![Socio sin permiso](docs/capturas/netlify-socio-staff.png)
+
+### Ejercicio 5.1: `CORS_ORIGIN` con otra web
+
+Con `CORS_ORIGIN=https://otra-web.netlify.app` en Render la API ya no manda `Access-Control-Allow-Origin` para mi web y el navegador bloquea la respuesta. Luego lo dejé otra vez en `https://fitval-lautaro.netlify.app`.
+
+![CORS roto](docs/capturas/netlify-cors-roto.png)
