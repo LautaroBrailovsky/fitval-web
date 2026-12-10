@@ -3,7 +3,7 @@
 La web del gimnasio FitVal con React, TypeScript, Redux Toolkit (RTK Query) y React Router.
 
 - **Web publicada (Netlify):** https://fitval-lautaro.netlify.app
-- **API (NestJS en Render):** https://api-fitval-lautarobrailovsky.onrender.com/api/v1 · [Swagger](https://api-fitval-lautarobrailovsky.onrender.com/docs)
+- **API (NestJS en Render):** https://api-fitval-lautarobrailovsky.onrender.com/api/v1/plans (la raíz da 404 porque no tiene ruta) · [Swagger](https://api-fitval-lautarobrailovsky.onrender.com/docs)
 - Versión solo con json-server (primera parte): etiqueta [`v1-json-server`](https://github.com/LautaroBrailovsky/fitval-web/tree/v1-json-server)
 
 > Render gratis se duerme: la primera carga puede tardar hasta un minuto.
