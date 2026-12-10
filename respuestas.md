@@ -7,3 +7,11 @@ Se ve la web (por ahora "Hola, FitVal"), con un 200. Sin el `_redirects`, Netlif
 ## Pregunta 2
 
 El `setTimeout` seguiría vivo y a los 5 segundos intentaría hacer `setSlow(true)` en un componente que ya no está en pantalla. Con la limpieza (`clearTimeout`) el temporizador se cancela al desmontar.
+
+## Pregunta 3
+
+Al recargar el texto sigue en el buscador y el filtro se mantiene, porque está en la URL (`?activity=yoga`). Al ir atrás va quitando letras, porque cada cambio de la búsqueda es una entrada del historial. Con un `useState` se perdería al recargar y "atrás" no lo cambiaría.
+
+## Pregunta 4
+
+La segunda vez no sale ninguna petición nueva (o casi ninguna): RTK Query ya tiene en caché el resultado de cada búsqueda (`s`, `sp`, `spi`, `spin`) y lo reutiliza durante un rato (60 s por defecto) sin volver a pedirlo.
