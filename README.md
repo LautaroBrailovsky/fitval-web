@@ -63,3 +63,7 @@ Tests: `npx vitest run`.
 ### Panel del personal
 
 ![Panel](docs/capturas/panel.png)
+
+### En Netlify con la API de Render (login de staff)
+
+![Panel en Netlify](docs/capturas/netlify-panel.png)
