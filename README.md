@@ -63,3 +63,29 @@ Tests: `npx vitest run`.
 ### Panel del personal
 
 ![Panel](docs/capturas/panel.png)
+
+## Capturas en Netlify (con la API de Render)
+
+### Login de staff → Panel
+
+![Panel en Netlify](docs/capturas/netlify-panel.png)
+
+### Crear clase (Fuerza)
+
+![Crear clase](docs/capturas/netlify-crear.png)
+
+### Borrar la clase
+
+![Borrar clase](docs/capturas/netlify-borrar.png)
+
+### Recargar /staff
+
+![Recargar staff](docs/capturas/netlify-recargar.png)
+
+### Socio: entra y va a /classes
+
+![Socio en clases](docs/capturas/netlify-socio-clases.png)
+
+### Socio pide /staff → vuelve a /
+
+![Socio sin permiso](docs/capturas/netlify-socio-staff.png)
