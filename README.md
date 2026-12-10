@@ -2,16 +2,32 @@
 
 La web del gimnasio FitVal con React, TypeScript, Redux Toolkit (RTK Query) y React Router.
 
-## Cómo arrancarla
+- **Web publicada (Netlify):** https://fitval-lautaro.netlify.app
+- **API (NestJS en Render):** https://api-fitval-lautarobrailovsky.onrender.com/api/v1 · [Swagger](https://api-fitval-lautarobrailovsky.onrender.com/docs)
+- Versión solo con json-server (primera parte): etiqueta [`v1-json-server`](https://github.com/LautaroBrailovsky/fitval-web/tree/v1-json-server)
+
+> Render gratis se duerme: la primera carga puede tardar hasta un minuto.
+
+## Cómo arrancarla (con mi API)
+
+1. Arranca la API [`api-fitval-nestjs`](https://github.com/LautaroBrailovsky/api-fitval-nestjs) en http://localhost:3000 (con `CORS_ORIGIN=http://localhost:5173` en su `.env`).
+2. La web:
 
 ```bash
 npm install
-cp .env.example .env
+cp .env.example .env   # VITE_API_URL=http://localhost:3000/api/v1
+npm run dev            # http://localhost:5173
+```
+
+## Cómo arrancarla con json-server (primera parte)
+
+```bash
+# en el .env: VITE_API_URL=http://localhost:3001  (y la versión v1-json-server del código)
 npm run api     # json-server con db.json en http://localhost:3001 (en otra terminal)
 npm run dev     # la web en http://localhost:5173
 ```
 
-Usuarios de prueba (en `db.json`):
+Usuarios de prueba de json-server (en `db.json`):
 
 | Correo | Contraseña | Rol |
 |---|---|---|
