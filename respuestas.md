@@ -15,3 +15,7 @@ Al recargar el texto sigue en el buscador y el filtro se mantiene, porque está 
 ## Pregunta 4
 
 La segunda vez no sale ninguna petición nueva (o casi ninguna): RTK Query ya tiene en caché el resultado de cada búsqueda (`s`, `sp`, `spi`, `spin`) y lo reutiliza durante un rato (60 s por defecto) sin volver a pedirlo.
+
+## Pregunta 5
+
+Sí, sigo dentro al recargar. En `localStorage` solo hay la clave `token` con `token-fake-2` (ni correo ni rol). A una API de verdad no le serviría porque no es un JWT firmado: cualquiera podría escribir `token-fake-1` a mano y hacerse pasar por el staff.
