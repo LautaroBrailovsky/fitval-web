@@ -27,3 +27,25 @@ Sí, el `curl` borró el Crossfit sin token. `ProtectedRoute` solo esconde la p�
 ## Pregunta 7
 
 RTK Query. `getClasses` tiene `providesTags: ["Class"]` y `createClass` tiene `invalidatesTags: ["Class"]`: al crear, la etiqueta "Class" queda invalidada y RTK Query vuelve a pedir solo todas las queries que la daban (la tabla y el horario). Sin el `invalidatesTags` la clase se guardaba pero la tabla no cambiaba hasta recargar.
+
+## Pregunta 8
+
+La línea importante: `Access to fetch at 'http://localhost:3002/api/v1/plans' from origin 'http://localhost:5180' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.` La API sí recibió la petición y respondió (con `curl` da 200), pero sin la cabecera `Access-Control-Allow-Origin`, así que es el **navegador** el que bloquea la respuesta. Postman no es un navegador y no aplica CORS, por eso ahí funciona.
+
+## Pregunta 9
+
+Lleva `{ "sub": 3, "iat": ..., "exp": ... }`: el id del usuario, cuándo se creó y cuándo caduca. No lleva el rol. Por eso hace falta `GET /auth/me`: la web le pregunta a la API quién es ese usuario y la API lee el rol actual de la base de datos (si le cambian el rol, se nota sin volver a hacer login).
+
+## Diario de errores
+
+Todos los arreglé con Claude (Claude Code): le daba el error de la consola o de la pestaña Red y el código de la API, y miramos la causa antes de cambiar nada.
+
+| Qué vi (síntoma y código) | Causa | Cómo lo arreglé (fichero) | Qué le pregunté a la IA |
+|---|---|---|---|
+| "No se han podido cargar los planes." y en consola `blocked by CORS policy` | Mi API no tenía `enableCors`, así que no mandaba `Access-Control-Allow-Origin` | `enableCors` con `CORS_ORIGIN` en `app.config.ts` de la API (PR en `api-fitval-nestjs`) | Por qué salía el error de CORS si la API respondía. Bien a la primera: es cosa de la API, no de React |
+| Buscar "yoga" daba las 7 clases (200) | Mi API filtra con `?activity=`, no con `?activity:contains=` de json-server | `getClasses` en `src/app/api.ts` | Por qué no filtraba, con la petición de Red y el `@Get()` del controlador. Bien a la primera |
+| Login: "Error 404" (`GET /users?email=...`) | Mi API no tiene `/users`: el login es `POST /auth/login` y devuelve `{ accessToken }`, y el usuario sale de `GET /auth/me` | `authService.ts` (POST con el body) y `getMe` en `api.ts` (`/auth/me`) | Qué cambiar en el `authService` para usar el login de mi API. Bien a la primera |
+| Crear clase: 400 `property trainerName should not exist` | El `CreateClassDto` no tiene `trainerName` y la API rechaza los campos de más (`forbidNonWhitelisted`). El nombre lo pone la API con el JOIN | Quité `trainerName` del body en `CreateClassForm.tsx` y del tipo `NewGymClass` | Qué significaba el 400 comparándolo con el DTO. Bien a la primera |
+| Registro: 404 `Cannot POST /api/v1/users` | La ruta es `POST /auth/register` y el rol lo decide la API (si mando `role` da 400) | `register` en `api.ts`: URL nueva y sin `role` en el body | Qué ruta y qué campos usar mirando el `AuthController` y el `RegisterDto`. Bien a la primera |
+| Nada fallaba, pero en Red los `id` venían como números (`"id": 1`) | json-server usa texto, mi API números | `types.ts`: `id: number` en `Plan`, `GymClass` y `User`, y `deleteClass` recibe un número | Si había que cambiar los tipos aunque funcionara. Sí: los tipos tienen que decir la verdad |
+| Con la sesión vieja (`token-fake-1`), `/auth/me` daba 401 y el token falso se quedaba en `localStorage` | El token de json-server no es un JWT, la API lo rechaza | `useCurrentUser.ts`: si `/me` da 401, `loggedOut()` | Cómo detectar el 401 de `/me` para cerrar la sesión. Bien a la primera |
