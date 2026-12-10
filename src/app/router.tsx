@@ -6,6 +6,8 @@ import { ClassesPage } from "../features/classes/ClassesPage";
 import { ClassDetailPage } from "../features/classes/ClassDetailPage";
 import { LoginPage } from "../features/auth/LoginPage";
 import { RegisterPage } from "../features/auth/RegisterPage";
+import { ProtectedRoute } from "../features/auth/ProtectedRoute";
+import { StaffPage } from "../features/staff/StaffPage";
 
 export const router = createBrowserRouter([
   {
@@ -17,6 +19,10 @@ export const router = createBrowserRouter([
       { path: "classes/:id", element: <ClassDetailPage /> },
       { path: "login", element: <LoginPage /> },
       { path: "register", element: <RegisterPage /> },
+      {
+        element: <ProtectedRoute role="staff" />, // hace falta ser staff
+        children: [{ path: "staff", element: <StaffPage /> }],
+      },
       { path: "*", element: <NotFoundPage /> }, // siempre la última
     ],
   },
