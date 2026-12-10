@@ -1,22 +1,23 @@
-import type { User } from "../../app/types";
-
-type StoredUser = User & { password: string }; // como está en db.json
-
-// Login FALSO: json-server no sabe hacer login.
-// En la Parte 5 lo cambiarás por el de tu API (POST /auth/login).
-// Solo devuelve el token: el usuario se pide después a "/me"
+// Login de verdad contra mi API: POST /auth/login con { email, password }.
+// La API responde { accessToken } (un JWT). Solo devuelve el token: el usuario se pide después a /auth/me
 export async function login(email: string, password: string): Promise<string> {
-  const response = await fetch(
-    `${import.meta.env.VITE_API_URL}/users?email=${encodeURIComponent(email)}`,
-  );
+  const response = await fetch(`${import.meta.env.VITE_API_URL}/auth/login`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password }),
+  });
+
+  if (response.status === 401) {
+    throw new Error("Correo o contraseña incorrectos.");
+  }
+  if (response.status === 429) {
+    // La API solo deja 5 intentos de login por minuto
+    throw new Error("Demasiados intentos. Espera un minuto y vuelve a probar.");
+  }
   if (!response.ok) {
     throw new Error(`Error ${response.status}`);
   }
-  const users: StoredUser[] = await response.json();
 
-  const found = users.find((u) => u.password === password);
-  if (!found) {
-    throw new Error("Correo o contraseña incorrectos.");
-  }
-  return `token-fake-${found.id}`; // un token inventado: "token-fake-1"
+  const data: { accessToken: string } = await response.json();
+  return data.accessToken;
 }
