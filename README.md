@@ -1,32 +1,49 @@
-# React + TypeScript + Vite
+# FitVal web
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+La web del gimnasio FitVal con React, TypeScript, Redux Toolkit (RTK Query) y React Router.
 
-Currently, two official plugins are available:
+## Cómo arrancarla
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+cp .env.example .env
+npm run api     # json-server con db.json en http://localhost:3001 (en otra terminal)
+npm run dev     # la web en http://localhost:5173
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Usuarios de prueba (en `db.json`):
+
+| Correo | Contraseña | Rol |
+|---|---|---|
+| `staff@fitval.es` | `staff1234` | staff |
+| `lucia@gym.com` | `lucia1234` | socia |
+
+Si llenas `db.json` de pruebas: `cp db.initial.json db.json`.
+
+Tests: `npx vitest run`.
+
+## Capturas
+
+### Planes
+
+![Planes](docs/capturas/planes.png)
+
+### Horario buscando yoga
+
+![Horario con yoga](docs/capturas/horario-yoga.png)
+
+### Detalle de una clase
+
+![Detalle](docs/capturas/detalle.png)
+
+### Login
+
+![Login](docs/capturas/login.png)
+
+### Registro
+
+![Registro](docs/capturas/registro.png)
+
+### Panel del personal
+
+![Panel](docs/capturas/panel.png)
