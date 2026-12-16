@@ -3,7 +3,7 @@ import type { FormEvent } from "react";
 import { Link, useNavigate } from "react-router";
 import { useLazyGetMeQuery } from "../../app/api";
 import { useAppDispatch } from "../../app/hooks";
-import { loggedIn } from "./authSlice";
+import { loggedIn, loggedOut } from "./authSlice";
 import { login } from "./authService";
 
 export function LoginPage() {
@@ -33,7 +33,14 @@ export function LoginPage() {
       const user = await getMe(token).unwrap();
       navigate(user.role === "staff" ? "/staff" : "/classes", { replace: true });
     } catch (e) {
-      setError((e as Error).message);
+      dispatch(loggedOut()); // si falla /me, que no se quede el token guardado
+      // En un catch puede llegar cualquier cosa: los errores de RTK Query no son Error,
+      // y si fetch no conecta lanza un TypeError ("Failed to fetch")
+      if (e instanceof Error && e.name !== "TypeError") {
+        setError(e.message);
+      } else {
+        setError("No se ha podido conectar con la API.");
+      }
     } finally {
       setSending(false);
     }
